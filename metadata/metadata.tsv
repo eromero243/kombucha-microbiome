@@ -1,0 +1,8 @@
+sample-id	original_name	batch	phase	fermentation_days	stage
+#q2:types	categorical	categorical	categorical	numeric	categorical
+ERR2139371	AS3_16S	A	liquid	3	early
+ERR2139377	BS3_16S	B	liquid	3	early
+ERR2139369	AS10_16S	A	liquid	10	mid
+ERR2139375	BS10_16S	B	liquid	10	mid
+ERR2139373	AS15_16S	A	liquid	15	late
+ERR2139376	BS15_16S	B	liquid	15	late
