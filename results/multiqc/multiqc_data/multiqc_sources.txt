@@ -1,0 +1,13 @@
+Module	Section	Sample Name	Source
+FastQC	all_sections	ERR2139369_1	/home/evyn/kombucha-microbiome/results/fastqc/ERR2139369_1_fastqc.zip
+FastQC	all_sections	ERR2139369_2	/home/evyn/kombucha-microbiome/results/fastqc/ERR2139369_2_fastqc.zip
+FastQC	all_sections	ERR2139371_1	/home/evyn/kombucha-microbiome/results/fastqc/ERR2139371_1_fastqc.zip
+FastQC	all_sections	ERR2139371_2	/home/evyn/kombucha-microbiome/results/fastqc/ERR2139371_2_fastqc.zip
+FastQC	all_sections	ERR2139373_1	/home/evyn/kombucha-microbiome/results/fastqc/ERR2139373_1_fastqc.zip
+FastQC	all_sections	ERR2139373_2	/home/evyn/kombucha-microbiome/results/fastqc/ERR2139373_2_fastqc.zip
+FastQC	all_sections	ERR2139375_1	/home/evyn/kombucha-microbiome/results/fastqc/ERR2139375_1_fastqc.zip
+FastQC	all_sections	ERR2139375_2	/home/evyn/kombucha-microbiome/results/fastqc/ERR2139375_2_fastqc.zip
+FastQC	all_sections	ERR2139376_1	/home/evyn/kombucha-microbiome/results/fastqc/ERR2139376_1_fastqc.zip
+FastQC	all_sections	ERR2139376_2	/home/evyn/kombucha-microbiome/results/fastqc/ERR2139376_2_fastqc.zip
+FastQC	all_sections	ERR2139377_1	/home/evyn/kombucha-microbiome/results/fastqc/ERR2139377_1_fastqc.zip
+FastQC	all_sections	ERR2139377_2	/home/evyn/kombucha-microbiome/results/fastqc/ERR2139377_2_fastqc.zip

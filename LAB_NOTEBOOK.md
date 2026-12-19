@@ -16,3 +16,16 @@
 - [ ] Import reads into QIIME 2 via `metadata/manifest.tsv` (and trim primers with `cutadapt` if present).
 - [ ] Run DADA2 paired-end denoising and VSEARCH taxonomic classification against SILVA 16S.
 - [ ] Write Python analysis scripts (`gc_content.py` and `read_retention.py`) and export figures/tables for the poster.
+
+## December 19, 2026
+
+### What I Did
+- Wrote and ran `scripts/02_qc.sh` (FastQC + MultiQC) on all 6 paired-end FASTQ pairs (12 files).
+- Inspected `results/multiqc/multiqc_report.html`:
+  - Read counts / lengths: 90,611–161,656 pairs/sample (845,460 total) ; `ERR2139373` lowest at 90,611
+  - Quality drop-off (`_1` / `_2`): All 6 forward (`_1`) stayed above Q28.9 (below Q30 at position 290-300); all 6 reverse (`_2`) dropped below Q30 at position 205-215 and below Q20 at position 270
+
+### To Do Next
+- [ ] Import reads into QIIME 2 using `metadata/manifest.tsv`.
+- [ ] Trim `341F`/`805R` primers with `qiime cutadapt trim-paired` if still present.
+- [ ] Run DADA2 paired-end denoising with truncation lengths chosen from MultiQC.
