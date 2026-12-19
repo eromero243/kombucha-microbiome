@@ -9,8 +9,8 @@
 - **Downloaded & organized reads:** Wrote and ran `scripts/01_download_sra.sh` using `prefetch`, `fasterq-dump`, and `gzip` to download all 6 paired-end FASTQ pairs into `data/fastq/` and auto-generate `metadata/manifest.tsv`.
 
 ### To Do Next
-- [ ] Write and run `scripts/02_qc.sh` (FastQC + MultiQC) on `data/fastq/*.fastq.gz`.
-- [ ] Open the MultiQC report to check:
+- [x] Write and run `scripts/02_qc.sh` (FastQC + MultiQC) on `data/fastq/*.fastq.gz`.
+- [x] Open the MultiQC report to check:
   - Whether 16S V3–V4 primers (`341F`/`805R`) are still attached at the start of reads.
   - Where forward (`_1`) and reverse (`_2`) quality scores drop off for DADA2 truncation lengths.
 - [ ] Import reads into QIIME 2 via `metadata/manifest.tsv` (and trim primers with `cutadapt` if present).
