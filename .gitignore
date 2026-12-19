@@ -5,3 +5,4 @@ data/qiime2/*.qzv
 
 # Ignore Windows/WSL metadata files
 *:Zone.Identifier
+results/fastqc/
