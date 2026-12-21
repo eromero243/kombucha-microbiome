@@ -25,7 +25,7 @@ An end-to-end bioinformatics pipeline profiling the bacterial communities of kom
 
 ## Pipeline Workflow & Status
 1. **[x] Data Acquisition:** Download raw paired-end FASTQ reads from `metadata/ERR_Acc_List.txt` via `prefetch`, `fasterq-dump`, and `gzip`, and auto-generate `metadata/manifest.tsv` (`scripts/01_download_sra.sh`).
-2. **[] Quality Control:** Assess read quality and check for residual V3–V4 primers via `FastQC` and `MultiQC` (`scripts/02_qc.sh`).
+2. **[x] Quality Control:** Assess read quality and check for residual V3–V4 primers via `FastQC` and `MultiQC` (`scripts/02_qc.sh`).
 3. **[ ] Import & Denoising:** Import reads via `metadata/manifest.tsv`, trim primers with `cutadapt` if present, and filter, merge, and remove chimeras using `DADA2` in `QIIME 2`.
 4. **[ ] Taxonomic Classification:** Assign taxonomy via `VSEARCH` against the `SILVA` 16S reference database.
 5. **[ ] Python Post-Processing:** Run `gc_content.py` on exported `rep-seqs.fasta` and `read_retention.py` on DADA2 `denoising-stats.tsv`.
