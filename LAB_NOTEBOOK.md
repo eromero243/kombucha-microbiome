@@ -39,3 +39,19 @@
 - [ ] Import the reads into QIIME 2 using `metadata/manifest.tsv`.
 - [ ] Handle the flipped reads and trim primers (making sure not to drop the shorter `805R` starts).
 - [ ] Choose DADA2 truncation lengths using the MultiQC quality drop-off and run denoising.
+
+## December 23, 2026
+
+### What I Did
+- Imported the reads into QIIME 2 with `scripts/03.b_import_qiime.sh` (`143k–161k` pairs for most samples, `90,611` for `ERR2139373`).
+- Split and trimmed both orientations with `scripts/04_trim_primers.sh` using `cutadapt` (Ori A kept ~42%, Ori B kept ~40%, about 82% kept total).
+- Ran DADA2 on both orientations separately with `scripts/05_dada2.sh`:
+  - Ori A truncation: `270` / `205` (292,526 clean reads)
+  - Ori B truncation: `270` / `207` (261,917 clean reads)
+  - Combined: 554,443 non-chimeric reads (~80% of trimmed input)
+- Started `scripts/06.a_reorient_oriB.py` (with AI help) to flip Ori B and update its IDs to match Ori A, but paused halfway and left it uncommitted for now.
+
+### To Do Next
+- [ ] Finish and review `scripts/06.a_reorient_oriB.py` (or simplify it) and note AI assistance where used.
+- [ ] Merge Ori A and flipped Ori B into one table and sequence file (`scripts/06.b_merge_orientations.sh`).
+- [ ] Double-check how many ASVs and reads match between Ori A and Ori B.
