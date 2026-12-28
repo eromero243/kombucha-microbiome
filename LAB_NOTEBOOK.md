@@ -22,9 +22,9 @@
   - Quality drop-off (`_1` / `_2`): All 6 forward (`_1`) stayed above Q28.9 (below Q30 at position 290-300); all 6 reverse (`_2`) dropped below Q30 at position 205-215 and below Q20 at position 270
 
 ### To Do Next
-- [ ] Import reads into QIIME 2 using `metadata/manifest.tsv`.
-- [ ] Trim `341F`/`805R` primers with `qiime cutadapt trim-paired` if still present.
-- [ ] Run DADA2 paired-end denoising with truncation lengths chosen from MultiQC.
+- [x] Import reads into QIIME 2 using `metadata/manifest.tsv`.
+- [x] Trim `341F`/`805R` primers with `qiime cutadapt trim-paired` if still present.
+- [x] Run DADA2 paired-end denoising with truncation lengths chosen from MultiQC.
 
 ## December 21, 2026
 
@@ -36,9 +36,9 @@
 - Checked 6 paired reads side by side in `ERR2139371` and confirmed each pair matches up (3 normal, 3 flipped).
 
 ### To Do Next
-- [ ] Import the reads into QIIME 2 using `metadata/manifest.tsv`.
-- [ ] Handle the flipped reads and trim primers (making sure not to drop the shorter `805R` starts).
-- [ ] Choose DADA2 truncation lengths using the MultiQC quality drop-off and run denoising.
+- [x] Import the reads into QIIME 2 using `metadata/manifest.tsv`.
+- [x] Handle the flipped reads and trim primers (making sure not to drop the shorter `805R` starts).
+- [x] Choose DADA2 truncation lengths using the MultiQC quality drop-off and run denoising.
 
 ## December 23, 2026
 
@@ -52,6 +52,21 @@
 - Started `scripts/06.a_reorient_oriB.py` (with AI help) to flip Ori B and update its IDs to match Ori A, but paused halfway and left it uncommitted for now.
 
 ### To Do Next
-- [ ] Finish and review `scripts/06.a_reorient_oriB.py` (or simplify it) and note AI assistance where used.
-- [ ] Merge Ori A and flipped Ori B into one table and sequence file (`scripts/06.b_merge_orientations.sh`).
-- [ ] Double-check how many ASVs and reads match between Ori A and Ori B.
+- [x] Finish and review `scripts/06.a_reorient_oriB.py` (or simplify it) and note AI assistance where used.
+- [x] Merge Ori A and flipped Ori B into one table and sequence file (`scripts/06.b_merge_orientations.sh`).
+- [x] Double-check how many ASVs and reads match between Ori A and Ori B.
+
+## December 28, 2026
+
+### What I Did
+- Rewrote and walked through a simpler Python script (`scripts/06.a_reorient_oriB.py`) to reverse-complement Ori B ASVs, recompute MD5 IDs, and swap IDs in the count table (AI-assisted draft reviewed line by line).
+- Ran `scripts/06.b_merge_orientations.sh` to export Ori B, convert BIOM ↔ TSV (AI assisted), run the Python reorientation step, re-import, and merge Ori A + Ori B.
+- Verified merged outputs in QIIME 2 View:
+  - 6 samples, **86 unique ASVs**, **554,443 total reads** (exact match to 292,526 Ori A + 261,917 Ori B).
+  - Overlap: **46 shared** ASVs (74.2% of Ori A's 62; 65.7% of Ori B's 70), 16 Ori A-only, 24 Ori B-only.
+  - Mean rep-seq length: **414.62 bp**.
+
+### To Do Next
+- [ ] Assign taxonomy to `rep-seqs-merged.qza` with a pre-trained 16S classifier.
+- [ ] Generate a taxonomy barplot and check which bacteria dominate each kombucha sample.
+- [ ] Build a phylogenetic tree and run alpha/beta diversity metrics (if needed for the project scope).
