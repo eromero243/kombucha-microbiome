@@ -67,6 +67,18 @@
   - Mean rep-seq length: **414.62 bp**.
 
 ### To Do Next
-- [ ] Assign taxonomy to `rep-seqs-merged.qza` with a pre-trained 16S classifier.
-- [ ] Generate a taxonomy barplot and check which bacteria dominate each kombucha sample.
-- [ ] Build a phylogenetic tree and run alpha/beta diversity metrics (if needed for the project scope).
+- [x] Assign taxonomy to `rep-seqs-merged.qza` with a pre-trained 16S classifier.
+- [x] Generate a taxonomy barplot and check which bacteria dominate each kombucha sample.
+- [x] Build a phylogenetic tree and run alpha/beta diversity metrics
+
+## December 29, 2026
+
+### What I Did
+- Classified the 86 merged ASVs with `scripts/07_taxonomy.sh` using the pre-trained `SILVA138.2_SSURef_NR99_uniform_classifier_full-length.qza` (compatible with QIIME 2 2026.1.0 / scikit-learn 1.4.2; kept out of Git due to 209 MB file size).
+- Confirmed no chloroplast or mitochondrial reads in `taxonomy.qzv`; kept `table-merged.qza` and `rep-seqs-merged.qza` unfiltered.
+- Taxonomy result: *Komagataeibacter* (`f__Acetobacteraceae`) dominated every sample at **87%–99%** 
+- Ran `scripts/08_phylogeny_diversity.sh` (MAFFT + FastTree phylogeny and `core-metrics-phylogenetic` at sampling depth **61,795**, retaining all 6 samples).
+
+### Notes for Summary Poster
+- Pipeline highlight: two-pass `cutadapt` + DADA2 + custom Python MD5 reorientation recovered 554,443 non-chimeric reads and 86 ASVs.
+- Limitations: 16S V3–V4 excludes fungal/yeast members of the SCOBY; SILVA uniform stops at genus level; `n = 6` samples.
